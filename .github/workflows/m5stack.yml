@@ -1,10 +1,7 @@
 name: Standalone boards and shared SDK
 on:
-  pull_request:
-    paths: ['packages/peer/**', 'components/**', 'examples/common/**', 'examples/mosaico/**', 'examples/m5stack/**', 'examples/stackchan/**', 'examples/stackchan_cinema/**', 'examples/sonatino/**', 'examples/waveshare_round/**', 'tools/prepare_*.py', 'tools/*cinema*.py', 'tools/cinema-requirements.txt', 'tests/**', 'CMakeLists.txt', '.github/workflows/m5stack.yml']
   push:
-    branches: [main]
-    paths: ['packages/peer/**', 'components/**', 'examples/common/**', 'examples/mosaico/**', 'examples/m5stack/**', 'examples/stackchan/**', 'examples/stackchan_cinema/**', 'examples/sonatino/**', 'examples/waveshare_round/**', 'tools/prepare_*.py', 'tools/*cinema*.py', 'tools/cinema-requirements.txt', 'tests/**', 'CMakeLists.txt', '.github/workflows/m5stack.yml']
+    branches: [ci/verify-esp-idf-image-pin]
 permissions:
   contents: read
 jobs:
@@ -13,6 +10,16 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: cf43b2cf57d4873048f7225afa2474c47aa75cd0
+          fetch-depth: 2
+      - name: Verify contribution and base
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = cf43b2cf57d4873048f7225afa2474c47aa75cd0
+          test "$(git rev-parse HEAD^)" = 4d7aacd963479d09f14b685946e8e4d0c42b8fa2
+          git log -1 --format='Contribution %H%nBase %P'
       - name: Test local pack preparation and verified USB copying
         run: |
           python3 -m venv /tmp/cinema-tools
@@ -30,6 +37,16 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: cf43b2cf57d4873048f7225afa2474c47aa75cd0
+          fetch-depth: 2
+      - name: Verify contribution and base
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = cf43b2cf57d4873048f7225afa2474c47aa75cd0
+          test "$(git rev-parse HEAD^)" = 4d7aacd963479d09f14b685946e8e4d0c42b8fa2
+          git log -1 --format='Contribution %H%nBase %P'
       - name: Prepare with synthetic credentials and build the standalone board
         shell: bash
         run: |
