@@ -18,9 +18,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = cf43b2cf57d4873048f7225afa2474c47aa75cd0
-          test "$(git rev-parse HEAD^)" = 4d7aacd963479d09f14b685946e8e4d0c42b8fa2
-          git log -1 --format='Contribution %H%nBase %P'
+          checkout_git=(git -c safe.directory="$GITHUB_WORKSPACE")
+          test "$("${checkout_git[@]}" rev-parse HEAD)" = cf43b2cf57d4873048f7225afa2474c47aa75cd0
+          test "$("${checkout_git[@]}" rev-parse HEAD^)" = 4d7aacd963479d09f14b685946e8e4d0c42b8fa2
+          "${checkout_git[@]}" log -1 --format='Contribution %H%nBase %P'
       - name: Prepare and build without the vendor Xiaozhi app
         shell: bash
         env:
